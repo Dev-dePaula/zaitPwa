@@ -1,0 +1,323 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+}
+
+/* ============================================================
+   ZAIT PAY — Deep Navy Premium Theme
+   Design: Dark fintech, Space Grotesk + Inter, electric blue/cyan
+   ============================================================ */
+
+:root {
+  --radius: 1rem;
+
+  /* Brand colors */
+  --brand-blue: #1A56DB;
+  --brand-cyan: #0EA5E9;
+  --brand-navy: #0A0F1E;
+  --brand-navy-2: #0F172A;
+  --brand-navy-3: #1E293B;
+  --brand-green: #10B981;
+  --brand-red: #EF4444;
+
+  /* Semantic tokens — dark theme as default */
+  --background: oklch(0.09 0.025 255);
+  --foreground: oklch(0.97 0.005 255);
+  --card: oklch(0.13 0.02 255);
+  --card-foreground: oklch(0.97 0.005 255);
+  --popover: oklch(0.13 0.02 255);
+  --popover-foreground: oklch(0.97 0.005 255);
+  --primary: oklch(0.55 0.22 255);
+  --primary-foreground: oklch(0.97 0.005 255);
+  --secondary: oklch(0.18 0.02 255);
+  --secondary-foreground: oklch(0.85 0.01 255);
+  --muted: oklch(0.18 0.015 255);
+  --muted-foreground: oklch(0.6 0.02 255);
+  --accent: oklch(0.22 0.025 255);
+  --accent-foreground: oklch(0.97 0.005 255);
+  --destructive: oklch(0.62 0.22 25);
+  --destructive-foreground: oklch(0.97 0 0);
+  --success: oklch(0.62 0.17 160);
+  --success-foreground: oklch(0.97 0 0);
+  --border: oklch(1 0 0 / 8%);
+  --input: oklch(1 0 0 / 10%);
+  --ring: oklch(0.55 0.22 255);
+
+  --chart-1: oklch(0.55 0.22 255);
+  --chart-2: oklch(0.65 0.18 200);
+  --chart-3: oklch(0.62 0.17 160);
+  --chart-4: oklch(0.62 0.22 25);
+  --chart-5: oklch(0.75 0.15 255);
+
+  /* Easing */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    overscroll-behavior: none;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  a[href],
+  select:not(:disabled) {
+    @apply cursor-pointer;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: oklch(1 0 0 / 15%);
+    border-radius: 999px;
+  }
+}
+
+@layer components {
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  /* ── App shell: mobile-first, max 430px ── */
+  .app-shell {
+    min-height: 100dvh;
+    max-width: 430px;
+    margin: 0 auto;
+    position: relative;
+    background: var(--brand-navy);
+    overflow: hidden;
+  }
+
+  /* ── Glass card ── */
+  .glass-card {
+    background: oklch(1 0 0 / 5%);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid oklch(1 0 0 / 10%);
+    border-radius: var(--radius);
+  }
+
+  .glass-card-strong {
+    background: oklch(1 0 0 / 8%);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border: 1px solid oklch(1 0 0 / 15%);
+    border-radius: var(--radius);
+  }
+
+  /* ── Gradient text ── */
+  .gradient-text {
+    background: linear-gradient(135deg, #1A56DB, #0EA5E9);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── Primary gradient button ── */
+  .btn-primary-gradient {
+    background: linear-gradient(135deg, #1A56DB, #0EA5E9);
+    color: white;
+    border: none;
+    transition: all 150ms var(--ease-out);
+    box-shadow: 0 4px 20px oklch(0.55 0.22 255 / 35%);
+  }
+  .btn-primary-gradient:hover {
+    box-shadow: 0 6px 28px oklch(0.55 0.22 255 / 50%);
+    transform: translateY(-1px);
+  }
+  .btn-primary-gradient:active {
+    transform: scale(0.96);
+    box-shadow: 0 2px 10px oklch(0.55 0.22 255 / 30%);
+  }
+
+  /* ── Page transition ── */
+  .page-enter {
+    animation: pageEnter 250ms var(--ease-out) forwards;
+  }
+
+  @keyframes pageEnter {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* ── Shimmer skeleton ── */
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      oklch(1 0 0 / 5%) 0%,
+      oklch(1 0 0 / 12%) 50%,
+      oklch(1 0 0 / 5%) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  /* ── Glow pulse ── */
+  .glow-pulse {
+    animation: glowPulse 3s ease-in-out infinite;
+  }
+
+  @keyframes glowPulse {
+    0%, 100% { box-shadow: 0 0 20px oklch(0.55 0.22 255 / 30%); }
+    50% { box-shadow: 0 0 40px oklch(0.55 0.22 255 / 60%), 0 0 80px oklch(0.65 0.18 200 / 20%); }
+  }
+
+  /* ── Number display ── */
+  .number-display {
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+
+  /* ── Bottom nav ── */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 430px;
+    background: oklch(0.11 0.02 255 / 95%);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid oklch(1 0 0 / 8%);
+    z-index: 50;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  /* ── Status bar spacer ── */
+  .status-bar {
+    height: calc(env(safe-area-inset-top, 0px) + 12px);
+  }
+
+  /* ── Input field ── */
+  .zait-input {
+    background: oklch(1 0 0 / 6%);
+    border: 1px solid oklch(1 0 0 / 12%);
+    color: oklch(0.97 0.005 255);
+    border-radius: 0.75rem;
+    padding: 0.875rem 1rem;
+    font-size: 1rem;
+    width: 100%;
+    transition: border-color 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
+    outline: none;
+  }
+  .zait-input::placeholder {
+    color: oklch(0.55 0.02 255);
+  }
+  .zait-input:focus {
+    border-color: oklch(0.55 0.22 255 / 60%);
+    box-shadow: 0 0 0 3px oklch(0.55 0.22 255 / 15%);
+  }
+
+  /* ── Transaction item ── */
+  .transaction-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.875rem 1rem;
+    border-radius: 0.875rem;
+    transition: background 150ms var(--ease-out);
+  }
+  .transaction-item:active {
+    background: oklch(1 0 0 / 5%);
+  }
+
+  /* ── Quick action button ── */
+  .quick-action {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    border-radius: 1rem;
+    background: oklch(1 0 0 / 6%);
+    border: 1px solid oklch(1 0 0 / 10%);
+    transition: all 150ms var(--ease-out);
+    min-width: 72px;
+  }
+  .quick-action:active {
+    transform: scale(0.94);
+    background: oklch(1 0 0 / 10%);
+  }
+  .quick-action:hover {
+    background: oklch(1 0 0 / 9%);
+    border-color: oklch(1 0 0 / 18%);
+  }
+}
